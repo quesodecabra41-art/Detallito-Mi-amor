@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta con Contraseña</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="pantalla-clave">
+            <h2>🔒 Enter password</h2>
+            
+            <div id="pin-display" class="pin-display">
+                _ _ _ _
+            </div>
+
+            <div class="teclado">
+                <button class="btn-tecla" onclick="agregarNumero('1')">1</button>
+                <button class="btn-tecla" onclick="agregarNumero('2')">2</button>
+                <button class="btn-tecla" onclick="agregarNumero('3')">3</button>
+                <button class="btn-tecla" onclick="agregarNumero('4')">4</button>
+                <button class="btn-tecla" onclick="agregarNumero('5')">5</button>
+                <button class="btn-tecla" onclick="agregarNumero('6')">6</button>
+                <button class="btn-tecla" onclick="agregarNumero('7')">7</button>
+                <button class="btn-tecla" onclick="agregarNumero('8')">8</button>
+                <button class="btn-tecla" onclick="agregarNumero('9')">9</button>
+                <div></div> <button class="btn-tecla" onclick="agregarNumero('0')">0</button>
+                <button class="btn-tecla" onclick="borrarNumero()" style="background-color: #e0e0e0; font-size: 1rem;">⌫</button>
+            </div>
+        </div>
+
+        <div id="pantalla-carta">
+            <div class="carta-contenedor">
+                <div class="fecha">🗓️ 24 Junio 2025</div>
+                
+                <div class="titulo-carta">≡ Mi Querido Darlin</div>
+                
+                <div class="texto-carta">
+                    <p>Quiero que sepas lo feliz que soy por tenerte en mi vida. Desde que llegaste, todo cambió para mejor. Me haces sentir amada, cuidada y acompañada.</p>
+                    
+                    <p>A tu lado aprendí lo que es el amor verdadero, ese que se demuestra con acciones, con palabras sinceras y con esos pequeños detalles que hacen la diferencia.</p>
+                    
+                    <p>No sé cómo explicarlo, pero contigo mi corazón está en paz. Eres mi alegría diaria y la razón de tantas sonrisas.</p>
+
+                    <p style="text-align: center; font-weight: bold; color: #d16b8e; margin-top: 25px;">
+                        Te amo profundamente. ♡
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const CLAVE_CORRECTA = "0123"; 
+        
+        let claveIngresada = "";
+        const display = document.getElementById("pin-display");
+
+        function actualizarDisplay() {
+            let textoVisible = "";
+            for (let i = 0; i < 4; i++) {
+                if (i < claveIngresada.length) {
+                    textoVisible += "• "; 
+                } else {
+                    textoVisible += "_ "; 
+                }
+            }
+            display.innerText = textoVisible.trim();
+        }
+
+        function agregarNumero(num) {
+            if (claveIngresada.length < 4) {
+                claveIngresada += num;
+                actualizarDisplay();
+
+                if (claveIngresada.length === 4) {
+                    setTimeout(verificarClave, 200); 
+                }
+            }
+        }
+
+        function borrarNumero() {
+            if (claveIngresada.length > 0) {
+                claveIngresada = claveIngresada.slice(0, -1);
+                actualizarDisplay();
+                display.classList.remove("error-shake"); 
+            }
+        }
+
+        function verificarClave() {
+            if (claveIngresada === CLAVE_CORRECTA) {
+                document.getElementById("pantalla-clave").style.display = "none";
+                document.getElementById("pantalla-carta").style.display = "block";
+            } else {
+                display.classList.add("error-shake");
+                setTimeout(() => {
+                    claveIngresada = "";
+                    actualizarDisplay();
+                    display.classList.remove("error-shake");
+                }, 600);
+            }
+        }
+
+        actualizarDisplay();
+    </script>
+
+</body>
+</html>

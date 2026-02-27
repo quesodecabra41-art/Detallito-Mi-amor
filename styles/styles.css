@@ -1,0 +1,116 @@
+/* Estilos generales */
+body {
+    background-color: #fdf0f4; /* Un rosa muy suave */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* --- PANTALLA 1: TECLADO --- */
+#pantalla-clave {
+    display: block; /* Visible al inicio */
+}
+
+h2 {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.pin-display {
+    font-size: 2rem;
+    letter-spacing: 15px;
+    margin-bottom: 40px;
+    height: 40px;
+    color: #333;
+}
+
+.teclado {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 250px;
+    margin: 0 auto;
+}
+
+.btn-tecla {
+    background-color: #f8c8d8; /* Rosa de los botones */
+    border: none;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    color: #333;
+    padding: 20px 0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.btn-tecla:hover {
+    background-color: #f3a6be;
+}
+
+.btn-tecla:active {
+    transform: scale(0.95);
+}
+
+/* --- PANTALLA 2: LA CARTA --- */
+#pantalla-carta {
+    display: none; /* Oculta al inicio */
+}
+
+.carta-contenedor {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    text-align: left;
+}
+
+.fecha {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.titulo-carta {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #d16b8e;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #fdf0f4;
+    padding-bottom: 10px;
+}
+
+.texto-carta {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #444;
+}
+
+.texto-carta p {
+    margin-bottom: 15px;
+}
+
+/* Efecto de temblor si la clave es incorrecta */
+.error-shake {
+    animation: shake 0.5s;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px); color: red; }
+    50% { transform: translateX(10px); color: red; }
+    75% { transform: translateX(-10px); color: red; }
+    100% { transform: translateX(0); }
+}
